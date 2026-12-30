@@ -120,7 +120,7 @@ test('DF-02 filters: kind × status × severity counts in the UI equal the API�
         await btn.click();
         await expect(btn).toHaveAttribute('aria-pressed', 'true');
         await expect(count).toHaveText(new RegExp(` of ${scoped.filter((f) => f.severity === sev).length.toLocaleString('en')}$`));
-        expect(new Set(await page.locator('tbody td:first-child .sev').allInnerTexts())).toEqual(new Set([sev]));
+        expect(new Set(await page.locator('tbody td:first-child .sev').allTextContents())).toEqual(new Set([sev]));
         expect(page.url()).toContain(`sev=${sev}`);
         await btn.click();
         await expect(btn).toHaveAttribute('aria-pressed', 'false');

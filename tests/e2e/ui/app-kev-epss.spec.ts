@@ -59,9 +59,9 @@ test('rows: kev + ransomware, kev only, EPSS only, all null; EPSS as a percent, 
   await expect(row(page, 14).locator('.sub').first()).not.toContainText('EPSS');
   await expect(row(page, 15).locator('.sub').first()).toContainText('EPSS <1%');
   await expect(page.locator('tbody')).not.toContainText('EPSS 0%');
-  // the badge is text in the text colour, not a severity colour
-  const c = await row(page, 11).locator('.tag.kev').evaluate((el) => getComputedStyle(el).color);
-  const sev = await row(page, 11).locator('.sev').evaluate((el) => getComputedStyle(el).color);
+  // the badge is filled in the text colour, not a severity colour
+  const c = await row(page, 11).locator('.tag.kev').evaluate((el) => getComputedStyle(el).backgroundColor);
+  const sev = await row(page, 11).locator('.sev').evaluate((el) => getComputedStyle(el).backgroundColor);
   expect(c).not.toBe(sev);
   // a screen reader's row name carries both
   await expect(row(page, 11).locator('.rowbtn')).toHaveAttribute('aria-label', /Known exploited · ransomware, EPSS >99%/);

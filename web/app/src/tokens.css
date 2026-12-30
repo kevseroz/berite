@@ -14,24 +14,33 @@
   --bg: light-dark(#f3f6fb, #0a1020);
   --surface: light-dark(#ffffff, #111a2e);
   --raised: light-dark(#e8edf6, #18233b);
-  --border: light-dark(#d3dbe8, #2a3a5c);    /* decorative edges and row rules */
+  --head: light-dark(#e6ecf6, #1b2742);      /* table headers */
+  --hover: light-dark(#f1f5fb, #17223c);     /* a row under the pointer */
+  --picked: light-dark(#e3ecfb, #1b2c50);    /* the selected row */
+  --border: light-dark(#c9d3e3, #2a3a5c);    /* decorative edges and row rules */
   --control: light-dark(#6b7a93, #6a7c9f);   /* input and button edges: 3:1 or more on bg, surface and raised */
   --text: light-dark(#0a1020, #e6edf3);
   --muted: light-dark(#4a5873, #93a4bd);
   --brand: light-dark(#1f5fd1, #6ea8ff);
+  --brand-hover: light-dark(#1a51b3, #8bb9ff);
   --on-brand: light-dark(#ffffff, #08101f);
   --focus: var(--brand);
-  --sev-critical: light-dark(#b3261e, #ff7a7a);
-  --sev-high: light-dark(#a3480a, #ff9f5a);
-  --sev-medium: light-dark(#7a5f00, #f2d04b);
-  --sev-low: light-dark(#566173, #a9b4c2);
+  /* a severity is a filled label: --sev-* is its fill, --on-sev-* the text on it. Never a text colour on the page */
+  --sev-critical: light-dark(#a31545, #8c2747); --on-sev-critical: light-dark(#ffffff, #ffffff);
+  --sev-high: light-dark(#f0925a, #a35a28);     --on-sev-high: light-dark(#0a1020, #ffffff);
+  --sev-medium: light-dark(#f3d778, #cdb75c);   --on-sev-medium: light-dark(#0a1020, #0a1020);
+  --sev-low: light-dark(#9ccbc4, #2f6f67);      --on-sev-low: light-dark(#0a1020, #ffffff);
+  --sev-info: light-dark(#d9e0eb, #35435f);     --on-sev-info: light-dark(#0a1020, #ffffff);
   --fixed: light-dark(#17733c, #5bd68a);
-  --danger: var(--sev-critical);
+  --danger: light-dark(#b3261e, #ff7a7a);    /* errors and destructive actions, never a severity */
+  --caution: light-dark(#7a5f00, #f2d04b);   /* warnings, never a severity */
 
   --font: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --fs-title: 22px; --fs-section: 16px; --fs-kpi: 22px; --fs-body: 14px; --fs-small: 13px;
+  --fs-title: 24px; --fs-section: 16px; --fs-kpi: 22px; --fs-body: 14px; --fs-small: 13px;
   --radius: 6px;
+  /* the shape of the brand mark: tight on the left, round on the right */
+  --shape: 5px 14px 14px 5px; --shape-panel: 6px 14px 14px 6px; --shape-tag: 3px 10px 10px 3px;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }

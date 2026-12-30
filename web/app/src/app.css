@@ -1,10 +1,10 @@
-/* Berite app. Style: "data terminal" (dark, dense, icon rail), colours from tokens.css.
-   Colour goes on data: severity is the only strong colour; brand blue marks actions and selection. */
-:root { --rule: light-dark(#e2e7f0, #1b2640); --rail: 56px; --gap: 16px; --pad: 32px; --row: 44px; --control-h: 34px; }
+/* Berite app. Colours and shapes from tokens.css.
+   Colour goes on data: severity is the only filled colour; brand blue marks actions and selection. */
+:root { --rule: light-dark(#dbe2ee, #22304e); --rail: 56px; --gap: 16px; --pad: 32px; --row: 44px; --control-h: 34px; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
-body { margin: 0; background: var(--bg); color: var(--text); font: var(--fs-body)/20px var(--font); }
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--fs-body)/20px var(--font); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 h1, h2, h3, p, dl, dd, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
 button, input, select { font: inherit; color: inherit; }
@@ -45,7 +45,7 @@ code, .mono { font-family: var(--mono); font-size: 13px; font-variant-numeric: t
 
 /* ---------- title row ---------- */
 .title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--gap); margin-bottom: 20px; }
-h1 { font-size: var(--fs-title); line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: var(--fs-title); line-height: 28px; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
 .title-row .sub { margin-top: 4px; color: var(--muted); }
 /* Findings: the CSV button on the title's line, which is as high without it, so the list doesn't move when it comes */
 .title-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: var(--control-h); }
@@ -56,29 +56,35 @@ h2 { font-size: var(--fs-section); line-height: 22px; font-weight: 600; }
 h3 { font-size: var(--fs-small); line-height: 18px; font-weight: 500; color: var(--muted); }
 
 /* ---------- severity ledger: the counts are also the severity filter ---------- */
-.ledger { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: var(--gap); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.ledger { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: var(--gap); border: 1px solid var(--border); border-radius: var(--shape-panel); background: var(--surface); overflow: hidden; }
+.ledger button:focus-visible { outline-offset: -3px; } /* inside: the rounded edge clips what is outside */
 .ledger button { position: relative; display: grid; gap: 2px; padding: 12px 16px; border: 0; background: none; text-align: left; cursor: pointer; }
 .ledger button + button { border-left: 1px solid var(--border); }
 .ledger .label { color: var(--muted); font-size: var(--fs-small); line-height: 18px; }
 .ledger .value { font-family: var(--mono); font-size: var(--fs-kpi); line-height: 28px; font-variant-numeric: tabular-nums; }
 .ledger .value.zero { color: var(--muted); }
+.ledger .value:is([class*="sev-"]) { justify-self: start; min-width: 34px; padding: 0 8px; border-radius: var(--shape-tag); background: var(--sev); color: var(--on-sev); text-align: center; }
 .ledger button[aria-pressed="true"] { background: var(--raised); }
 .ledger button[aria-pressed="true"] .label { color: var(--text); }
-.ledger button[aria-pressed="true"]::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: -1px; height: 2px; background: var(--brand); }
+.ledger button[aria-pressed="true"]::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--brand); }
 
 /* ---------- filters: one row while the content area has room for it, else a button opens them as an even grid (`folded` in
    Findings.vue). The labels stand beside the menus where that fits, from about an 1860px window on, or above them ---------- */
 .filters { display: flex; align-items: center; gap: 8px 16px; margin-bottom: 8px; }
 #menus:not([hidden]) { display: contents; }
 .filter { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--fs-small); }
-.select, .input { height: var(--control-h); padding: 0 10px; border: 1px solid var(--control); border-radius: var(--radius); background: var(--surface); color: var(--text); font-size: var(--fs-body); }
+.select, .input { height: var(--control-h); padding: 0 10px; border: 1px solid var(--control); border-radius: var(--shape); background: var(--surface); color: var(--text); font-size: var(--fs-body); }
+@media (hover: hover) { .select:hover, .input:hover { border-color: var(--text); } }
 .select { max-width: 280px; }
+/* our own arrow: the browser's sits on the round corner. Two gradients, as the CSP allows no data: image */
+.select { padding-right: 30px; appearance: none; text-overflow: ellipsis; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(-45deg, transparent 50%, var(--muted) 50%); background-position: right 18px center, right 12px center; background-size: 6px 6px; background-repeat: no-repeat; }
+@media (forced-colors: active) { .select { appearance: auto; background-image: none; } }
 .filter:first-child, .filter:first-child .select { flex: 0 1 auto; min-width: 0; } /* a long asset name is what gives way */
 .filters .count { margin-left: auto; color: var(--muted); font-size: var(--fs-small); white-space: nowrap; }
 @container canvas (max-width: 1739px) {
   .filters:not(.folded) { display: block; }
   .filters:not(.folded) #menus { display: flex; gap: 8px; }
-  .filters:not(.folded) .select { padding: 0 8px; font-size: var(--fs-small); }
+  .filters:not(.folded) .select { padding: 0 28px 0 8px; font-size: var(--fs-small); }
   .filters:not(.folded) .count { margin: 4px 0 0; } /* under the row, so it takes none of its width */
   .filters .filter { display: grid; grid-template-columns: minmax(0, auto); gap: 4px; }
   .filters .filter + .filter { flex: none; }
@@ -92,20 +98,24 @@ h3 { font-size: var(--fs-small); line-height: 18px; font-weight: 500; color: var
 @container canvas (max-width: 719px) { .folded #menus:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* four would cut "Most severe first" */
 
 /* ---------- buttons ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--control-h); padding: 0 14px; border: 1px solid var(--control); border-radius: var(--radius); background: var(--surface); color: var(--text); font-weight: 500; white-space: nowrap; text-decoration: none; cursor: pointer; transition: transform 120ms; }
-.btn:hover { background: var(--raised); }
-.btn:active { transform: translateY(1px); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--control-h); padding: 0 14px; border: 1px solid var(--control); border-radius: var(--shape); background: var(--surface); color: var(--text); font-weight: 500; white-space: nowrap; text-decoration: none; cursor: pointer; transition: transform 120ms ease-out; }
+.btn:active { transform: scale(0.97); }
 .btn.primary { border-color: var(--brand); background: var(--brand); color: var(--on-brand); }
+@media (hover: hover) {
+  .btn:hover { background: var(--raised); }
+  .btn.primary:hover { border-color: var(--brand-hover); background: var(--brand-hover); }
+}
 .link { padding: 0; border: 0; background: none; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* ---------- list + detail: table 1fr, detail 380px, one 16px gutter ---------- */
 .work { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--gap); align-items: start; }
-.panel { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.panel { border: 1px solid var(--border); border-radius: var(--shape-panel); background: var(--surface); }
 .list { overflow-x: auto; container: list / inline-size; }
 
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-th { height: 36px; padding: 0 10px; border-bottom: 1px solid var(--border); color: var(--muted); font-size: var(--fs-small); font-weight: 400; text-align: left; white-space: nowrap; }
-td { padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { height: 40px; padding: 0 10px; border-bottom: 1px solid var(--border); font-size: var(--fs-small); font-weight: 600; text-align: left; white-space: nowrap; }
+thead th { background: var(--head); }
+td { padding: 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 tbody tr:last-child td { border-bottom: 0; }
 th:first-child, td:first-child { padding-left: 16px; }
 th:last-child, td:last-child { padding-right: 16px; }
@@ -113,10 +123,11 @@ th:last-child, td:last-child { padding-right: 16px; }
 td .sub { display: block; margin-top: 2px; color: var(--muted); font-size: var(--fs-small); line-height: 18px; }
 td .mono.sub { font-size: var(--fs-small); }
 tbody tr { cursor: pointer; }
-tbody tr.is-selected td { background: var(--raised); }
-tbody tr.is-selected td:first-child { box-shadow: inset 2px 0 var(--brand); }
+@media (hover: hover) { tbody tr:hover:has(.rowbtn, .rowlink) td { background: var(--hover); } }
+tbody tr.is-selected td, tbody tr.is-selected:hover:has(.rowbtn) td { background: var(--picked); }
+tbody tr.is-selected td:first-child { box-shadow: inset 4px 0 var(--brand); }
 /* 2 lines at most: the full title is in the detail and in the row's aria-label */
-.rowbtn { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; padding: 0; border: 0; background: none; color: var(--text); font-weight: 500; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.rowbtn { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; padding: 0; border: 0; background: none; color: var(--text); font-weight: 600; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
 tbody tr:hover .rowbtn { text-decoration: underline; text-underline-offset: 3px; }
 /* Location gives way first (its path ellipsizes) and sub-lines may break, so the table fits beside the detail rail */
 .c-loc { width: 22%; max-width: 0; }
@@ -135,13 +146,15 @@ td .sub.phone { display: none; }
 .skel { display: block; height: 14px; margin: 3px 0; border-radius: 3px; background: var(--raised); }
 .skel.short { width: 40%; }
 
-/* severity: a dot and the word in the severity's colour, one mark per row */
-.sev { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; white-space: nowrap; }
-.sev::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.sev-critical { color: var(--sev-critical); } .sev-high { color: var(--sev-high); }
-.sev-medium { color: var(--sev-medium); } .sev-low { color: var(--sev-low); } .sev-info { color: var(--muted); }
+/* severity: its name on its fill, one label per row; also the fill of the counts above the list */
+.sev { display: inline-block; min-width: 74px; padding: 2px 10px 2px 9px; border-radius: var(--shape-tag); background: var(--sev); color: var(--on-sev); font-size: var(--fs-small); line-height: 18px; font-weight: 600; text-transform: capitalize; white-space: nowrap; }
+.sev-critical { --sev: var(--sev-critical); --on-sev: var(--on-sev-critical); }
+.sev-high { --sev: var(--sev-high); --on-sev: var(--on-sev-high); }
+.sev-medium { --sev: var(--sev-medium); --on-sev: var(--on-sev-medium); }
+.sev-low { --sev: var(--sev-low); --on-sev: var(--on-sev-low); }
+.sev-info { --sev: var(--sev-info); --on-sev: var(--on-sev-info); }
 .fixed { color: var(--fixed); }
-.tag { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border: 1px solid var(--control); border-radius: 4px; font-family: var(--mono); font-size: var(--fs-small); white-space: nowrap; }
+.tag { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border: 1px solid var(--control); border-radius: var(--shape-tag); font-family: var(--mono); font-size: var(--fs-small); white-space: nowrap; }
 
 /* ---------- detail panel ---------- */
 .detail { position: sticky; top: 16px; max-height: calc(100svh - var(--detail-top, 16px) - 16px); overflow: auto; padding: 4px 4px 20px 8px; } /* a rail on the ground beside the list, not a card */
@@ -149,9 +162,9 @@ td .sub.phone { display: none; }
 .detail dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; }
 .detail dt { color: var(--muted); font-size: var(--fs-small); line-height: 20px; }
 .detail dd { overflow-wrap: anywhere; }
-/* the risk's why on its own line, in the text colour; the KEV badge in text colour, never a severity's */
+/* the risk's why on its own line, in the text colour; the KEV badge filled in the text colour, never a severity's */
 .detail .risk .why, .detail .vex .why { display: block; margin-top: 2px; font-size: var(--fs-small); }
-.tag.kev { color: var(--text); font-weight: 500; }
+.tag.kev { border-color: var(--text); background: var(--text); color: var(--bg); font-weight: 500; }
 .detail h3 { margin: 20px 0 8px; }
 .sources li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--rule); }
 .refs li { padding: 2px 0; } /* 24 px per link: WCAG 2.5.8 target spacing */
@@ -196,10 +209,9 @@ td .sub.phone { display: none; }
 @container list (max-width: 800px) { td .sub .nobr { display: inline-block; max-width: 100%; white-space: normal; } }
 
 /* ---------- states ---------- */
-.empty { padding: 32px 16px; color: var(--muted); text-align: center; }
+.empty { padding: 48px 16px; color: var(--muted); text-align: center; }
 .empty strong { display: block; margin-bottom: 4px; color: var(--text); font-size: var(--fs-section); }
-.banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: var(--gap); padding: 10px 14px; border: 1px solid var(--control); border-radius: var(--radius); background: var(--surface); }
-.banner::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--danger); }
+.banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: var(--gap); padding: 10px 14px 10px 18px; border: 1px solid var(--danger); border-radius: var(--shape-panel); background: var(--surface); box-shadow: inset 4px 0 var(--danger); }
 .more { display: flex; justify-content: center; padding: 12px; border-top: 1px solid var(--rule); }
 
 /* ---------- sign-in ---------- */
@@ -242,6 +254,7 @@ td .sub.phone { display: none; }
   .c-loc, .c-src, .c-seen, .c-status, .c-places, .c-newest { display: none; }
   td .sub.phone { display: block; }
   .has-detail .list { display: none; }
+  .sev { min-width: 0; }
   .btn { height: 44px; }
 }
 /* under 360px the six bar items don't fit: the bar scrolls sideways, so every label stays whole and nothing overlaps */
@@ -261,10 +274,11 @@ td .sub.phone { display: none; }
 .start .hint, .start .field-error { grid-column: 2 / -1; width: 0; min-width: 100%; font-size: var(--fs-small); line-height: 18px; } /* width 0: notes wrap to the form, never widen it */
 /* the scan modes are toggle buttons, so the input's own label stays the only "Directory" label */
 /* nowrap: six modes would wrap and clip at 1280; the row's width holds the form open and the heading wraps instead */
-.seg { grid-column: 2 / -1; justify-self: start; display: inline-flex; margin-bottom: 4px; border: 1px solid var(--control); border-radius: var(--radius); background: var(--surface); }
-.seg button { height: 28px; padding: 0 12px; white-space: nowrap; border: 0; border-radius: calc(var(--radius) - 1px); background: none; color: var(--muted); font-size: var(--fs-small); cursor: pointer; }
-.seg button + button { border-left: 1px solid var(--control); border-radius: 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0; }
-.seg button:first-child { border-radius: calc(var(--radius) - 1px) 0 0 calc(var(--radius) - 1px); }
+.seg { grid-column: 2 / -1; justify-self: start; display: inline-flex; margin-bottom: 4px; border: 1px solid var(--control); border-radius: var(--shape); background: var(--surface); }
+.seg button { height: 28px; padding: 0 12px; white-space: nowrap; border: 0; background: none; color: var(--muted); font-size: var(--fs-small); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--control); }
+.seg button:first-child { border-radius: 4px 0 0 4px; } /* the group's corners, less its 1px edge */
+.seg button:last-child { border-radius: 0 13px 13px 0; }
 .seg button[aria-pressed="true"], .seg button:hover { background: var(--raised); color: var(--text); }
 .seg button[aria-pressed="true"] { font-weight: 500; box-shadow: inset 0 -2px 0 var(--brand); } /* the bar is the 3:1 cue; the fill alone is 1.1:1 */
 .hint { color: var(--muted); }
@@ -287,8 +301,8 @@ td.mono.n { white-space: nowrap; }
 
 /* ---------- scan detail ---------- */
 .crumb { margin-bottom: 6px; font-size: var(--fs-small); }
-.failure { display: grid; gap: 4px; margin-bottom: var(--gap); padding: 14px 16px; border-color: var(--danger); }
-.failure.caution { border-color: var(--sev-medium); } /* a warning, not a failure: the scan is done */
+.failure { display: grid; gap: 4px; margin-bottom: var(--gap); padding: 14px 16px 14px 18px; border-color: var(--danger); box-shadow: inset 4px 0 var(--danger); }
+.failure.caution { border-color: var(--caution); box-shadow: inset 4px 0 var(--caution); } /* a warning, not a failure: the scan is done */
 .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0 0 var(--gap); }
 .kpis > div { padding: 12px 16px; }
 .kpis > div + div { border-left: 1px solid var(--border); }
@@ -374,7 +388,7 @@ textarea.input { display: block; width: 100%; height: auto; padding: 8px 10px; f
 .triage > * + * { margin-top: 8px; }
 .triage > p:empty { margin: 0; }
 .triage .hint { font-size: var(--fs-small); line-height: 18px; }
-.ignore { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.ignore { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: var(--shape-panel); background: var(--surface); }
 .ignore fieldset { display: grid; margin: 0 0 4px; padding: 0; border: 0; }
 .ignore legend { margin-bottom: 4px; padding: 0; font-weight: 500; }
 .ignore > label { font-weight: 500; }
@@ -394,6 +408,7 @@ textarea.input { display: block; width: 100%; height: auto; padding: 8px 10px; f
 .places .fold::before { content: ""; position: absolute; left: 1px; top: 14px; border: 4px solid transparent; border-left: 6px solid var(--muted); border-right: 0; }
 .places .fold[aria-expanded="true"]::before { left: 0; top: 16px; border: 4px solid transparent; border-top: 6px solid var(--muted); border-bottom: 0; }
 .places .fold .mono { min-width: 0; }
+.places .fold .sev { min-width: 0; }
 .places .fold .sub { margin-left: auto; color: var(--muted); font-size: var(--fs-small); text-align: right; }
 .places .fold:hover .mono { text-decoration: underline; text-underline-offset: 3px; }
 .place { display: flex; align-items: flex-start; gap: 4px; padding: 6px 0 6px 14px; border-top: 1px solid var(--rule); }
@@ -431,7 +446,7 @@ html:has(.bar p:not(:empty)), .detail:has(.bar p:not(:empty)) { scroll-padding-b
 /* ---------- coverage gaps: a warning, so a caution dot, never the danger colour ---------- */
 .gaps { margin-bottom: var(--gap); }
 .gaps h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
-.gaps h2::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--sev-medium); }
+.gaps h2::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--caution); }
 .gaps ul { margin-top: 12px; }
 .gaps li { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
 .gaps li:last-child { padding-bottom: 0; }
@@ -468,7 +483,7 @@ html:has(.bar p:not(:empty)), .detail:has(.bar p:not(:empty)) { scroll-padding-b
 .op .link { min-height: 24px; } /* 24 px target (WCAG 2.5.8) */
 .op .link[aria-disabled="true"] { color: var(--muted); cursor: not-allowed; }
 /* an answer: the model's words in a panel like the Ignore form, so they never pass for the scanner's facts */
-.ai-answer { display: grid; gap: 8px; margin-top: 12px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow-wrap: anywhere; }
+.ai-answer { display: grid; gap: 8px; margin-top: 12px; padding: 12px; border: 1px solid var(--border); border-radius: var(--shape-panel); background: var(--surface); overflow-wrap: anywhere; }
 .ai-head { font-size: var(--fs-small); }
 .ai-label { display: inline-flex; align-items: center; gap: 8px; margin-right: 8px; font-size: var(--fs-body); }
 .ai-answer .again { min-height: 24px; } /* 24 px target (WCAG 2.5.8) */
@@ -490,7 +505,7 @@ html:has(.bar p:not(:empty)), .detail:has(.bar p:not(:empty)) { scroll-padding-b
 .conn { display: inline-flex; align-items: baseline; gap: 8px; font-weight: 500; }
 .conn::before { content: ""; flex: none; align-self: center; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--muted); }
 .conn.on::before { border-color: var(--fixed); background: var(--fixed); }
-.conn.off::before { border-color: var(--sev-medium); background: var(--sev-medium); }
+.conn.off::before { border-color: var(--caution); background: var(--caution); }
 .warn { color: var(--text); font-weight: 500; }
 .repos tbody tr { cursor: default; }
 .repos .name { display: block; font-weight: 500; }
@@ -525,7 +540,7 @@ html:has(.bar p:not(:empty)), .detail:has(.bar p:not(:empty)) { scroll-padding-b
 
 /* ---------- SAST: SARIF file picker in the start form; "not reported" line on scan detail ---------- */
 .start .file { color: var(--muted); font-size: var(--fs-small); }
-.file::file-selector-button { height: 28px; margin-right: 10px; padding: 0 12px; border: 1px solid var(--control); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.file::file-selector-button { height: 28px; margin-right: 10px; padding: 0 12px; border: 1px solid var(--control); border-radius: var(--shape); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
 .file::file-selector-button:hover { background: var(--raised); }
 .unreported { margin-bottom: var(--gap); padding: 12px 16px; color: var(--muted); overflow-wrap: anywhere; }
 @media (max-width: 700px) { .file::file-selector-button { height: 44px; } }

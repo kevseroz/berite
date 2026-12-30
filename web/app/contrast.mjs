@@ -7,7 +7,8 @@ const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05) }
 for (const [name, t] of [['dark', vars(dark)], ['light', { ...vars(dark), ...vars(light) }]]) {
   console.log(`\n${name}`)
-  for (const fg of ['text', 'muted', 'brand', 'sev-critical', 'sev-high', 'sev-medium', 'sev-low', 'fixed', 'control'])
-    console.log(fg.padEnd(13), ['bg', 'surface', 'raised'].map((bg) => `${bg} ${ratio(t[fg], t[bg]).toFixed(2)}`).join('  '))
+  for (const fg of ['text', 'muted', 'brand', 'fixed', 'danger', 'caution', 'control'])
+    console.log(fg.padEnd(13), ['bg', 'surface', 'raised', 'head', 'picked'].map((bg) => `${bg} ${ratio(t[fg], t[bg]).toFixed(2)}`).join('  '))
+  for (const s of ['critical', 'high', 'medium', 'low', 'info']) console.log(`on-sev-${s}/sev-${s}`.padEnd(29), ratio(t[`on-sev-${s}`], t[`sev-${s}`]).toFixed(2))
   console.log('on-brand/brand', ratio(t['on-brand'], t.brand).toFixed(2), ' focus(brand)/bg', ratio(t.brand, t.bg).toFixed(2))
 }

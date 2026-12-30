@@ -4,7 +4,7 @@
    Five type sizes outside fragments: 84 / 52 / 22 / 17 / 15.
    Inside [data-ui] fragments the app's own rules apply (web/app/src/app.css, scoped). */
 
-/* ---------- tokens (copy of web/app/src/tokens.css; keep in step) ---------- */
+/* ---------- tokens (copy of web/app/src/tokens.css; keep in step, except the severities: text colours here, fills in the app) ---------- */
 @font-face {
   font-family: "JetBrains Mono"; /* taste-skill-ignore: set only on <code> and <pre> */
   src: url("/mono.woff2") format("woff2"); /* subset; its OFL notice is in /lawyers.txt */

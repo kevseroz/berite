@@ -213,7 +213,7 @@ for (const [system, forced] of [['dark', 'light'], ['light', 'dark']] as const) 
     await page.reload();
     expect(await look(page)).toEqual({ bg: BG[forced], scheme: forced, theme: forced });
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--rule').trim()))
-      .toBe(forced === 'light' ? '#e2e7f0' : '#1b2640'); // app.css' own light-dark pair follows too
+      .toBe(forced === 'light' ? '#dbe2ee' : '#22304e'); // app.css' own light-dark pair follows too
     // the brand mark draws the forced theme's master
     const fill = (cls: string) => page.locator(`.mark .${cls}`).evaluate((e) => getComputedStyle(e).fill);
     expect(await fill(forced === 'light' ? 'on-dark' : 'on-light')).toBe('rgba(0, 0, 0, 0)');

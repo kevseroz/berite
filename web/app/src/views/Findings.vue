@@ -101,7 +101,7 @@ async function expand() {
 // The list's columns: dragging the edge between two (or the arrow keys on it) moves width from one to the other, so the
 // table always fits; Finding takes what the others leave. Kept in this browser; without it, or with only Severity and
 // Finding on screen, the browser sizes them. Text wraps in a column dragged narrow. No-drag way to a cut text (WCAG 2.5.7): the row's detail has it whole.
-const COLS = { severity: ['Severity', 88, ''], finding: ['Finding', 200, ''], location: ['Location', 110, 'c-loc'], source: ['Reported by', 94, 'c-src'],
+const COLS = { severity: ['Severity', 100, ''], finding: ['Finding', 200, ''], location: ['Location', 110, 'c-loc'], source: ['Reported by', 94, 'c-src'],
   seen: ['Last seen', 110, 'c-seen n'], status: ['Status', 80, 'c-status'] } // name, narrowest px, class
 const PROBLEM_COLS = { severity: COLS.severity, finding: ['Problem', 200, ''], places: ['Places', 110, 'c-places'], newest: ['Newest place', 116, 'c-newest n'] }
 const colMin = (k) => (COLS[k] ?? PROBLEM_COLS[k])[1]
